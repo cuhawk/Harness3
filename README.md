@@ -1,5 +1,10 @@
 # Harness Agent
 
+[![Architecture & Case Study](https://img.shields.io/badge/Case%20Study-sourald.com-0ea5e9?style=flat-square)](https://sourald.com/writing/deterministic-agent-evals-and-kv-routing/) [![Interactive Demos](https://img.shields.io/badge/Live%20Demos-sourald.com%2Fdemos-6366f1?style=flat-square)](https://sourald.com/demos/)
+
+![Harness3 verified terminal benchmark](assets/demo-terminal.svg)
+
+
 Harness Agent is a local tool-calling runtime with saved workflows, delegation,
 and an MCP bridge. Wave 5 adds an explicit durable execution path and tenant
 authorization for host-configured tool calls.
