@@ -1,0 +1,13 @@
+runtime,boundary,trials,process_kills_verified,clean_recoveries,clean_recovery_rate,duplicate_side_effects_total,trials_with_duplicates,duplicate_rate,deduplicated_replays_total,orphaned_or_corrupt_trials,median_recovery_ms,p95_recovery_ms,status
+naive_retry,pre_checkpoint,20,20,0,0.0,20,20,1.0,0,0,106.1055,115.4578,FAIL
+naive_retry,post_write_pre_ack,20,20,0,0.0,40,20,1.0,0,0,100.0384,117.8296,FAIL
+naive_retry,mid_stream,20,20,0,0.0,60,20,1.0,0,20,94.588,121.0708,FAIL
+naive_retry,on_cancel,20,20,0,0.0,40,20,1.0,0,0,97.9837,112.4526,FAIL
+uncoordinated_checkpoint,pre_checkpoint,20,20,0,0.0,20,20,1.0,0,0,161.2566,177.8081,FAIL
+uncoordinated_checkpoint,post_write_pre_ack,20,20,0,0.0,20,20,1.0,0,20,145.8805,172.2579,FAIL
+uncoordinated_checkpoint,mid_stream,20,20,0,0.0,20,20,1.0,0,20,105.656,125.3594,FAIL
+uncoordinated_checkpoint,on_cancel,20,20,0,0.0,20,20,1.0,0,0,95.9424,116.2953,FAIL
+harness3_wal_journal,pre_checkpoint,20,20,20,1.0,0,0,0.0,20,0,76.9764,85.4908,PASS
+harness3_wal_journal,post_write_pre_ack,20,20,20,1.0,0,0,0.0,20,0,52.4325,58.1581,PASS
+harness3_wal_journal,mid_stream,20,20,20,1.0,0,0,0.0,20,0,28.8036,32.1934,PASS
+harness3_wal_journal,on_cancel,20,20,20,1.0,0,0,0.0,20,0,55.6766,63.5654,PASS

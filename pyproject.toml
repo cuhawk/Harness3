@@ -31,6 +31,7 @@ rag = [
 [project.scripts]
 harness = "harness_agent.cli:main"
 harness-mcp-server = "harness_agent.mcp_server:serve_stdio"
+agent-chaos = "harness_agent.agent_chaos:main"
 
 [tool.setuptools]
 packages = ["harness_agent"]

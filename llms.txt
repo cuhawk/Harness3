@@ -1,0 +1,31 @@
+# Harness3 (harness-agent)
+
+> Durable local tool-calling agent runtime with SQLite WAL operation-ID journaling, deterministic `agent-chaos` SIGKILL fault-injection benchmarks, saved workflows, and MCP bridge.
+
+## Quick Start
+
+- Install: `python -m pip install -e '.[test]'`
+- Run fault-injection matrix: `agent-chaos run --trials 20 --workers 4`
+- Run module directly: `python -m harness_agent.agent_chaos run --trials 20`
+- Run full test suite: `python -m pytest -q`
+- Run latency & replay benchmark: `python -m benchmarks.run_bench`
+
+## Core Modules
+
+- `harness_agent/durable_engine.py`: Explicit step-plan execution engine advancing one SQLite WAL `BEGIN IMMEDIATE` transaction per checkpoint with deterministic step `operation` fingerprinting, savepoint rollback, exponential retry backoff, and dead-letter queue.
+- `harness_agent/agent_chaos.py`: Real child-process (`subprocess.Popen` + `proc.kill()`) fault-injection harness measuring `naive_retry`, `uncoordinated_checkpoint`, and `harness3_wal_journal` across four crash boundaries (`pre_checkpoint`, `post_write_pre_ack`, `mid_stream`, `on_cancel`) against an idempotency-counted SQLite side-effect ledger (`charge_card`, `write_record`, `send_webhook`).
+- `harness_agent/agent_runtime.py`: Interactive tool-calling agent loop and workflow orchestration.
+- `harness_agent/mcp_bridge.py` / `harness_agent/mcp_server.py`: Model Context Protocol client and stdio server bridge.
+- `harness_agent/cli.py`: CLI entry point (`harness`).
+
+## Benchmarks & Evidence
+
+- `benchmarks/agent_chaos_matrix.csv`: Measured N=20 per-boundary SIGKILL matrix across all 3 runtimes (240 real process kills).
+- `benchmarks/agent_chaos_matrix.json`: Full structured chaos matrix with per-cell recovery rates, duplicate counts, idempotent replay counts, and p50/p95 recovery latencies.
+- `benchmarks/RESULTS.md`: Verified DurableEngine SQLite checkpoint latency (1.4042 ms p50 / 2.2433 ms p95) and replay verification.
+- `assets/agent_chaos_demo.gif`: Dark-mode terminal replay generated from measured chaos benchmark JSON.
+- `assets/agent_chaos_matrix.png`: Side-by-side clean recovery vs duplicate side-effect chart.
+
+## Agent Skill
+
+- `skills/agent-chaos/SKILL.md`: Claude Code / Codex skill wrapper for running and auditing `agent-chaos`.
