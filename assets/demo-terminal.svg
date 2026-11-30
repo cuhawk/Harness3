@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="268" viewBox="0 0 840 268" role="img" aria-label="harness3 — Durable Multi-Tool Agent Runtime &amp; Signed HITL">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e2e8f0; }
+    .sub { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #64748b; }
+    .line { font: 500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; opacity: 0; animation: fadeIn 0.35s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .line { opacity: 1; animation: none; } }
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="267" rx="12" fill="url(#bg)" stroke="#1e293b"/>
+  <rect x="1" y="1" width="838" height="3" rx="2" fill="url(#bar)"/>
+  <circle cx="24" cy="28" r="5.5" fill="#ef4444" opacity="0.85"/>
+  <circle cx="42" cy="28" r="5.5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="60" cy="28" r="5.5" fill="#22c55e" opacity="0.85"/>
+  <text x="82" y="32" class="title">harness3 — Durable Multi-Tool Agent Runtime &amp; Signed HITL</text>
+  <text x="816" y="32" text-anchor="end" class="sub">SQLite Crash-Replay · Tenant RBAC · OpenTelemetry</text>
+  <line x1="16" y1="48" x2="824" y2="48" stroke="#1e293b" stroke-width="1"/>
+  <text x="24" y="92" class="line l0" fill="#e2e8f0" style="animation-delay:0.15s"><tspan fill="#38bdf8" font-weight="700">$ </tspan>python -m pytest -q &amp;&amp; python -m benchmarks.run_bench</text><text x="24" y="118" class="line l1" fill="#4ade80" style="animation-delay:0.5s"><tspan fill="#22c55e" font-weight="700">✓ </tspan>300 pytest + 13 subtests passed (durable checkpoints, tenant RBAC, signed approvals)</text><text x="24" y="144" class="line l2" fill="#4ade80" style="animation-delay:0.85s"><tspan fill="#22c55e" font-weight="700">✓ </tspan>Crash-replay verification: 6/6 injected process exits recovered with 0 duplicate side effects</text><text x="24" y="170" class="line l3" fill="#7dd3fc" style="animation-delay:1.2s"><tspan fill="#818cf8" font-weight="700">▸ </tspan>SQLite checkpoint commit overhead: p50 1.4042 ms · p95 2.2433 ms (200 samples)</text><text x="24" y="196" class="line l4" fill="#7dd3fc" style="animation-delay:1.55s"><tspan fill="#818cf8" font-weight="700">▸ </tspan>Signed HITL approval &amp; verification: p50 0.0233 ms · p95 0.0509 ms</text><text x="24" y="222" class="line l5" fill="#4ade80" style="animation-delay:1.9s"><tspan fill="#22c55e" font-weight="700">✓ </tspan>Tenant-scoped ToolCall argument hashes + OTel authorization spans verified</text>
+  <text x="816" y="252" text-anchor="end" class="sub">sourald.com · github.com/cuhawk</text>
+</svg>
